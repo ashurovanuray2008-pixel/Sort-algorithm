@@ -1,0 +1,228 @@
+#task 1 
+a = [1,2,3,1,2]
+x = 2
+
+say = 0
+for i in range(len(a)):
+    if a[i] == x:
+        say += 1
+
+if say == 0:
+    print("Tapılmadı")
+else:
+    indexler = [0]*say
+    k = 0
+    for i in range(len(a)):
+        if a[i] == x:
+            indexler[k] = i
+            k += 1
+    print(indexler)
+    
+    
+
+#task 2 
+a = [23, 11, 45, 7]
+
+for i in range(len(a)):
+    min_i = i
+    for j in range(i+1, len(a)):
+        # rəqəm cəmi hesabla
+        x = a[j]
+        s1 = 0
+        if x < 0:
+            x = -x
+        while x > 0:
+            s1 += x % 10
+            x //= 10
+
+        y = a[min_i]
+        s2 = 0
+        if y < 0:
+            y = -y
+        while y > 0:
+            s2 += y % 10
+            y //= 10
+
+        if s1 < s2:
+            min_i = j
+
+    a[i], a[min_i] = a[min_i], a[i]
+
+print(a)
+
+
+
+
+#task 3 
+a = ["tramvay", "alma", "bebir", "kefir", "universitet"]
+
+n = len(a)
+for i in range(n):
+    for j in range(n-1-i):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+print(a)
+
+#task 4 
+a = ["A.Q. Veliyev", "B.V. Teymurov", "V.D. Abbasov"]
+
+for i in range(len(a)):
+    min_i = i
+    for j in range(i+1, len(a)):
+        if a[j] < a[min_i]:
+            min_i = j
+    a[i], a[min_i] = a[min_i], a[i]
+
+print(a)
+
+
+
+
+#task 5  
+a = [5, 2, 9, 1, 6, 3, 8, 4, 7, 0]
+
+# əvvəl azalan sırala (bubble)
+n = len(a)
+for i in range(n):
+    for j in range(n-1-i):
+        if a[j] < a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+yarim = n // 2
+
+# birinci yarı artan (bubble)
+for i in range(yarim):
+    for j in range(yarim-1-i):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+# ikinci yarı azalan
+for i in range(yarim, n):
+    for j in range(yarim, n-1):
+        if a[j] < a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+print(a)
+
+
+
+
+
+#task 6 
+a = [20, -90, 15, -34, 10, 0]
+
+n = len(a)
+
+# yer dəyişmə ilə böl (append YOX)
+k = 0
+for i in range(n):
+    if a[i] >= 0:
+        a[k], a[i] = a[i], a[k]
+        k += 1
+
+# müsbət hissə azalan
+for i in range(k):
+    for j in range(k-1-i):
+        if a[j] < a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+# mənfi hissə artan
+for i in range(k, n):
+    for j in range(k, n-1):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+
+# say
+count = 0
+for i in range(n):
+    if a[i] > 0:
+        count += 1
+
+print(a)
+print("Müsbət sayı:", count)
+
+
+
+
+
+
+#task  7 
+a = [5,3,2,4,1]
+
+# bubble
+count_b = 0
+b = a[:]
+for i in range(len(b)):
+    for j in range(len(b)-1-i):
+        count_b += 1
+        if b[j] > b[j+1]:
+            b[j], b[j+1] = b[j+1], b[j]
+
+# selection
+count_s = 0
+c = a[:]
+for i in range(len(c)):
+    min_i = i
+    for j in range(i+1, len(c)):
+        count_s += 1
+        if c[j] < c[min_i]:
+            min_i = j
+    c[i], c[min_i] = c[min_i], c[i]
+
+print(count_b, count_s)
+
+
+
+
+
+#task 8 
+a = [1,4,7,3,9,2,4,5,2]
+x = 2
+
+# quick sort
+def quicks(a):
+    if len(a) <= 1:
+        return a
+    p = a[len(a)//2]
+    l = [i for i in a if i < p]
+    m = [i for i in a if i == p]
+    r = [i for i in a if i > p]
+    return quicks(l) + m + quicks(r)
+
+a = quicks(a)
+
+# binary search
+l = 0
+r = len(a)-1
+count = 0
+
+tapildi = False
+
+while l <= r:
+    mid = (l+r)//2
+    count += 1
+    if a[mid] == x:
+        tapildi = True
+        break
+    elif a[mid] < x:
+        l = mid + 1
+    else:
+        r = mid - 1
+
+print(tapildi, count)
+
+
+
+
+
+#task 9 
+a = [1,4,7,3,9,2,4,5,2]
+x = 4
+
+say = 0
+for i in range(len(a)):
+    if a[i] == x:
+        say += 1
+
+print("Təkrar sayı:", say)
